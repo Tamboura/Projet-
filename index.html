@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101020">
+  <title>ContentFlow AI — Ton studio de contenu</title>
+  <meta name="description" content="Crée des publications, scripts vidéo et publicités avec ContentFlow AI.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>ContentFlow <b>AI</b></span></a>
+      <span class="badge">STUDIO IA</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> TON ASSISTANT DE CONTENU</div>
+        <h1>Des idées au contenu.<br><span>En quelques secondes.</span></h1>
+        <p>Crée des publications, des scripts vidéo et des publicités qui parlent à ton audience.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Que veux-tu créer ?</h2></div>
+          <span class="small-label">CHOISIS UN FORMAT</span>
+        </div>
+
+        <div class="type-grid" role="group" aria-label="Type de contenu">
+          <button class="type-card active" data-type="post" type="button">
+            <span class="type-icon">▤</span><strong>Publication</strong><small>Facebook, Instagram…</small>
+          </button>
+          <button class="type-card" data-type="video" type="button">
+            <span class="type-icon">▶</span><strong>Script vidéo</strong><small>TikTok, Reels, Shorts</small>
+          </button>
+          <button class="type-card" data-type="ad" type="button">
+            <span class="type-icon">✧</span><strong>Publicité</strong><small>Attire des clients</small>
+          </button>
+        </div>
+
+        <form id="content-form" class="form-card">
+          <div class="section-heading compact">
+            <div><span class="step">02</span><h2>Parle-nous de ton idée</h2></div>
+          </div>
+
+          <label for="topic">Sujet ou produit</label>
+          <textarea id="topic" rows="3" placeholder="Ex. : Je vends des vêtements tendance pour hommes…" required></textarea>
+
+          <div class="field-row">
+            <div>
+              <label for="platform">Plateforme</label>
+              <select id="platform">
+                <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+                <option>YouTube</option><option>WhatsApp</option><option>LinkedIn</option>
+              </select>
+            </div>
+            <div>
+              <label for="tone">Ton souhaité</label>
+              <select id="tone">
+                <option>Professionnel</option><option>Amical</option><option>Drôle</option>
+                <option>Persuasif</option><option>Inspirant</option><option>Éducatif</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="audience">Public cible <span class="optional">(facultatif)</span></label>
+          <input id="audience" type="text" placeholder="Ex. : jeunes entrepreneurs, étudiants…">
+
+          <div class="mode-row">
+            <div><strong>Mode de création</strong><small>Choisis le niveau de détail</small></div>
+            <div class="segmented">
+              <button type="button" class="mode-btn active" data-mode="guided">Guidé</button>
+              <button type="button" class="mode-btn" data-mode="free">Libre</button>
+            </div>
+          </div>
+          <p class="mode-hint" id="mode-hint">Le mode guidé structure le résultat avec une accroche, un message et un appel à l'action.</p>
+
+          <button class="generate-btn" id="generate-btn" type="submit">
+            <span>✦</span> Générer mon contenu <span class="arrow">→</span>
+          </button>
+          <p class="privacy-note">Ton contenu est généré à la demande. Une clé API doit être configurée sur le serveur pour activer l'IA.</p>
+        </form>
+
+        <section id="result-card" class="result-card" hidden aria-live="polite">
+          <div class="result-head"><div><span class="step">03</span><h2>Ton contenu est prêt</h2></div><button id="copy-btn" class="copy-btn" type="button">Copier</button></div>
+          <div id="result" class="result-text"></div>
+          <button id="again-btn" class="secondary-btn" type="button">Créer une autre version</button>
+        </section>
+      </section>
+    </main>
+
+    <footer><span class="brand-mini">✦ ContentFlow AI</span><span>Crée. Publie. Développe.</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

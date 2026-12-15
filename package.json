@@ -1,0 +1,9 @@
+{
+  "name": "contentflow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assistant IA de création de contenu pour les réseaux sociaux",
+  "engines": {
+    "node": ">=18"
+  }
+}

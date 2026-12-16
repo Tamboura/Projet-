@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Gemini - ContentFlow AI</title>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <h2>Test de génération Gemini</h2>
+  <p id="status">Vérification de la connexion...</p>
+  <button id="test" disabled>Tester la génération</button>
+  <pre id="result"></pre>
+
+  <script>
+    const SUPABASE_URL = "https://jgjmoncfanqwrszqvzsq.supabase.co";
+
+    // Reprends ici la même clé publique que dans index.html.
+    const SUPABASE_KEY = "sb_publishable_6kiw0bJIoP0SOS9arvwGWQ_rhien2RA";
+
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const status = document.getElementById("status");
+    const button = document.getElementById("test");
+    const result = document.getElementById("result");
+
+    async function checkSession() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error || !data.session) {
+        status.textContent = "Aucune session trouvée. Connecte-toi d'abord.";
+        return;
+      }
+
+      status.textContent = "Connexion détectée. Tu peux lancer le test.";
+      button.disabled = false;
+    }
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      status.textContent = "Génération en cours...";
+      result.textContent = "";
+
+      try {
+        const { data } = await supabase.auth.getSession();
+
+        const response = await fetch(
+          "https://generatejs.vercel.app/api/generate",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + data.session.access_token
+            },
+            body: JSON.stringify({
+              type: "post",
+              topic: "Les avantages de l'intelligence artificielle",
+              platform: "Facebook",
+              tone: "Professionnel",
+              audience: "Entrepreneurs"
+            })
+          }
+        );
+
+        const answer = await response.json();
+
+        status.textContent = "Réponse du serveur : " + response.status;
+        result.textContent = JSON.stringify(answer, null, 2);
+
+      } catch (error) {
+        status.textContent = "Erreur pendant le test.";
+        result.textContent = error.message;
+      }
+
+      button.disabled = false;
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
